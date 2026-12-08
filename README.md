@@ -1,5 +1,7 @@
 # Schwelle: wann spannt ein Gitter, wann brennt der Wald? – Streamlit-Demo
 
+**[→ Demo live ausprobieren](https://sebastianhanisch-perkolation-gitter-demo.streamlit.app/)**
+
 Stück der Linie **zellularautomaten** in der „Konzepte“-Reihe für die Website „Sebastian Hanisch – Operations Research und Machine Learning“. Vehikel sind Zufallsgitter aus Zellen und Kanten (**Perkolation**) und das **Waldbrandmodell** von Drossel und Schwabl; die Aufgabe ist nicht, etwas zu optimieren, sondern zu messen, **wo** und **in welchem Sinn** eine Schwelle liegt. Keine Aussage über reale Wälder oder Brände, keine Empfehlung für den Brandschutz; Gitter, Zufallszahlen und Modelle sind erfunden.
 
 ## Warum dieses Problem
