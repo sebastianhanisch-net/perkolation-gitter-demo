@@ -35,7 +35,7 @@ import prk_schwelle as W  # noqa: E402
 
 DATEI = ROOT / "data" / "prk_tables.json"
 DATEI_KLEIN = ROOT / "data" / "prk_tables_klein.json"
-REF4 = 0.592746  # Literatur, nur numerisch (Stufe K, QUELLEN.md §4)
+REF4 = 0.592746  # Literatur, nur numerisch (Newman, Ziff 2000)
 REF8 = 0.407254  # Literatur, nur numerisch
 
 # Zufalls-Seeds (je Messung ein eigener Bereich; die Läufe eines Zufalls-Seeds überlappen nicht, siehe prk_strom.lauf_strom)

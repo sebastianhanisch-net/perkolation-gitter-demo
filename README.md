@@ -6,7 +6,7 @@ Stück der Linie **zellularautomaten** in der „Konzepte“-Reihe für die Webs
 
 ## Warum dieses Problem
 
-„Ab welchem Anteil besetzter Zellen spannt ein Zufallsgitter von oben nach unten?“ hat auf dem Quadratgitter eine bekannte Antwort für das unendliche Gitter (Zellen, 4er-Nachbarn: 0,592746, nur numerisch bekannt). Auf endlichen Gittern hängt die Antwort an **vier Entscheidungen**, die jede Quelle stillschweigend trifft: Rangregel gegen Schwellenwert, Nachbarschaft, Zellen gegen Kanten, Mittel gegen „die Hälfte der Läufe spannt“. Die Demo misst jede einzeln; ihr Gewicht ist sehr verschieden: Die Nachbarschaft verschiebt die Schwelle um rund 0,185 (0,592746 gegen 0,407254), Zellen gegen Kanten um rund 0,09 (4er-Zellen gegen ½), Rangregel gegen Schwellenwert nur um 0,00238 bei L = 16 und 0,00007 bei L = 64 (Tabelle unten). Im Waldbrandmodell stellt sich die Baumdichte bei festem θ von selbst ein; ob die Brandgrößen ein Potenzgesetz zeigen, hängt von θ, L und dem Fenster ab.
+„Ab welchem Anteil besetzter Zellen spannt ein Zufallsgitter von oben nach unten?“ hat auf dem Quadratgitter eine bekannte Antwort für das unendliche Gitter (Zellen, 4er-Nachbarn: 0,592746, nur numerisch bekannt). Auf endlichen Gittern hängt die Antwort an **vier Entscheidungen**, die die bloße Zahl nicht mitsagt: Rangregel gegen Schwellenwert, Nachbarschaft, Zellen gegen Kanten, Mittel gegen „die Hälfte der Läufe spannt“. Die Demo misst jede einzeln; ihr Gewicht ist sehr verschieden: Die Nachbarschaft verschiebt die Schwelle um rund 0,185 (0,592746 gegen 0,407254), Zellen gegen Kanten um rund 0,09 (4er-Zellen gegen ½), Rangregel gegen Schwellenwert nur um 0,00238 bei L = 16 und 0,00007 bei L = 64 (Tabelle unten). Im Waldbrandmodell stellt sich die Baumdichte bei festem θ von selbst ein; ob die Brandgrößen ein Potenzgesetz zeigen, hängt von θ, L und dem Fenster ab.
 
 ## Befunde und Korrekturen gegenüber dem Plan
 
@@ -71,7 +71,7 @@ Jede Zeile ist eine einzelne Stichprobe mit einem Zufalls-Seed; bei L = 64 liegt
 | L = 32 | L = 32: 0,4094 ± 0,0006 (+3,4 Standardfehler, 4 000 Läufe) |
 | L = 64 | L = 64: 0,4073 ± 0,0004 (+0,2 Standardfehler, 4 000 Läufe) |
 | L = 128 | L = 128: 0,4072 ± 0,0004 (−0,1 Standardfehler, 1 500 Läufe) |
-| Summe 4er + 8er bei L = 128 | 1,0008 ± 0,0006 (1,3 Standardfehler von 1) |
+| Summe 4er + 8er bei L = 128 (eigene Stichprobe `spann`, je 1 000 Läufe, nicht die Werte der Zeilen darüber) | 1,0008 ± 0,0006 (1,3 Standardfehler von 1) |
 
 **Kanten: Anteil der Läufe mit u\* ≤ 1/2** (auf R × (R − 1) Knoten ist 1/2 zu erwarten, Selbstdualität; bei R × R Knoten nicht, bei 3 × 3 Knoten sind es 43/64, Aufzählung; ob es für jedes andere R × R so ist, ist nicht geprüft. Der Anteil bei 128 × 128 Knoten beruht auf nur 800 Läufen und sagt über die Richtung nichts; Test `test_selbstduale_kanten_im_rahmen_von_zwei_fehlern`)
 
@@ -112,7 +112,7 @@ Jede Zeile ist eine einzelne Stichprobe mit einem Zufalls-Seed; bei L = 64 liegt
 | f = 2·10⁻⁶ | f = 2·10⁻⁶: Maß 0,12, Mittel 13,8 % über A (7,3 Standardfehler) |
 | f = 2·10⁻⁵ | f = 2·10⁻⁵: Maß 1,70, Mittel 2,6-mal so groß (729 gegen 279) |
 | A mit wirksamer Versuchszahl | A mit θ' = 205,0: Mittel 284,3; B bei f = 2·10⁻⁷ liegt dann 1,5 % darüber (1,6 Standardfehler) |
-| θ = 1000 | θ = 1000: Maß 0,025, Mittel 6,1 % über A |
+| θ = 1000, f = 2·10⁻⁷ | θ = 1000: Maß 0,025, Mittel 6,1 % über A |
 | Live-Referenz (L = 32, sechs Wiederholungen mit je 300 Bränden) | f = 2·10⁻⁷: B/A = 1,05 ± 0,03; f = 2·10⁻⁶: B/A = 1,06 ± 0,05; f = 2·10⁻⁵: B/A = 1,32 ± 0,04 (± ist die Streuung der sechs Wiederholungen, nicht der Standardfehler; das Mittel von A ist fest angenommen; der Aufschlag hängt von L ab, bei L = 64 sind es +3,5 %, +13,8 % und das 2,6-Fache) |
 
 **Gitterform (41 × 41)**
@@ -125,8 +125,8 @@ Jede Zeile ist eine einzelne Stichprobe mit einem Zufalls-Seed; bei L = 64 liegt
 
 ## Ehrliche Grenzen
 
-* **Literaturwerte** (0,592746 für 4er-Zellen, 0,407254 für 8er, ½ für Kanten im unendlichen Gitter) sind Zusammenfassungen, die vor der Veröffentlichung am Original zu prüfen sind; der 4er-Wert ist nur numerisch bekannt. Wer „Schwelle 0,5927“ sagt, meint Platz-Perkolation, 4er, unendliches Gitter.
-* **Kein Potenzgesetz-Test.** Die Steigung hängt von θ, L, Fenster, Bin-Regel und Schätzer ab; für das Modell ist keine einfache Skalierung gesichert (Grassberger 2002, Pruessner und Jensen 2002, nur Zusammenfassungen gelesen). Bei θ = 50 bricht die Verteilung ab etwa Größe 100 ab (Steigung im Fenster 100 bis 1000 deutlich steiler).
+* **Literaturwerte** für das unendliche Gitter: 0,592746 für 4er-Zellen ist nur numerisch bekannt (Newman, Ziff 2000, arXiv cond-mat/0005264: 0,59274621(13)); 0,407254 für 8er ist 1 minus dieser Wert (8er-Gitter als Matching-Gitter, Xun, Hao, Ziff, arXiv 2010.02895); ½ für Kanten ist der Satz von Kesten (nach Duminil-Copin, arXiv 1712.04651). Wer „Schwelle 0,5927“ sagt, meint Platz-Perkolation, 4er, unendliches Gitter.
+* **Kein Potenzgesetz-Test.** Die Steigung hängt von θ, L, Fenster, Bin-Regel und Schätzer ab; für das Modell ist keine einfache Skalierung gesichert (Grassberger 2002, arXiv cond-mat/0202022; Pruessner und Jensen 2002, arXiv cond-mat/0201306). Bei θ = 50 bricht die Verteilung ab etwa Größe 100 ab (Steigung im Fenster 100 bis 1000 deutlich steiler).
 * **Ein Zufalls-Seed je Waldbrand-Zelle:** die Streuung zwischen Zufalls-Seeds ist nicht gemessen; der Fehler der Steigung kommt aus zehn Blöcken eines Laufs. Der Live-Lauf hat weniger Ereignisse als die eingefrorene Messung.
 * **Variante B** nur mit freiem Rand, nur L = 64 (eingefroren) und L = 32 (live), kein Torus; die Live-Anzeige ist Anschauung (zwei Wiederholungen), die belastbare Zahl ist die eingefrorene.
 * **Perkolation auf dem Torus** ist nicht gemessen (nur im Waldbrand).

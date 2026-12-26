@@ -182,7 +182,7 @@ else:
 m1, m2, m3 = st.columns(3)
 m1.metric("Läufe, die bei p spannen", f"{k} von {n_eff}")
 m2.metric("Mittel des Schwellenwerts u*", E.de(mittel_u, 4))
-m3.metric("Literaturwert (Stufe K, numerisch)" if schluessel != "kanten" else "Literaturwert (exakt, unendliches Gitter)", E.de(literatur, 4 if schluessel != "kanten" else 1))
+m3.metric("Literaturwert (numerisch)" if schluessel != "kanten" else "Literaturwert (exakt, unendliches Gitter)", E.de(literatur, 4 if schluessel != "kanten" else 1))
 
 if l_gitter <= C.L_LIVE_MAX:
     bsp = _beispiel(art, int(l_gitter), float(p_wert), int(seed))
@@ -355,12 +355,12 @@ st.markdown(
 | **Ein Zufalls-Seed je Zelle (Waldbrand)** | Streuung zwischen Zufalls-Seeds ist nicht gemessen; der Fehler der Steigung kommt aus zehn Blöcken eines Laufs. | Mittlerer Fehler im Fenster 10 bis 100: {E.de(sum(z['fehler_10_100'] for z in a_frei) / len(a_frei), 4)} (θ = 200) |
 | **Freier Rand** | Der Torus liefert hier eine andere Baumdichte beim Zünden (je ein Zufalls-Seed, Standardfehler der Dichte nicht bestimmt). | L = 128, θ = 200: frei {E.de(fr128['dichte_beim_zuenden'], 3)}, Torus {E.de(tor['dichte_beim_zuenden'], 3)} |
 | **Ein Brand je Ereignis (Variante A)** | Bei endlicher Geschwindigkeit überlappen die Brände; die Mittel der Brandgröße weichen ab. | f = {E.zehnerpotenz(C.F_WERTE[-1])}: Mittel {E.de(ab['B_200_2e-5']['mittel'], 0)} gegen {E.de(ab['A_200']['mittel'], 0)} bei A |
-| **Steigung = Potenzgesetz** | Gerechnet wird eine Steigung im Fenster; ein Anpassungstest fehlt, und für das Modell ist keine einfache Skalierung gesichert (Grassberger 2002; Pruessner und Jensen 2002: Zusammenfassungen gelesen, vor Veröffentlichung am Original prüfen). | Steigung hängt von θ und L ab (Experiment 4) |
+| **Steigung = Potenzgesetz** | Gerechnet wird eine Steigung im Fenster; ein Anpassungstest fehlt, und für das Modell ist keine einfache Skalierung gesichert (Grassberger 2002; Pruessner und Jensen 2002). | Steigung hängt von θ und L ab (Experiment 4) |
 | **Gitter als Raum** | Die Front wächst als Raute bzw. Quadrat, nicht als Kreis. | Experiment 6 |
 
 **Annahmen, Grenzen, bekannte Probleme.**
 Alle Zahlen kommen von Zufallsgittern und Zufallswäldern mit dem Zufallszahlenerzeuger SplitMix64; „spannt“ heißt: ein Cluster berührt die oberste und die unterste Zeile. Die Läufe der Perkolation zählen als unabhängig.
-Die Literaturwerte (0,592746 für 4er-Zellen, 0,407254 für 8er, ½ für Kanten) sind Zusammenfassungen, die vor der Veröffentlichung am Original zu prüfen sind; der 4er-Wert ist nur numerisch bekannt.
+Die Literaturwerte gelten für das unendliche Gitter (Quellen im Formelteil): 0,592746 für 4er-Zellen ist nur numerisch bekannt, 0,407254 für 8er ist 1 minus dieser Wert, ½ für Kanten ist bewiesen (Satz von Kesten).
 Das Waldbrandmodell ist ein Gittermodell und sagt **nichts über reale Wälder oder Brände**; die Demo gibt keine Empfehlung für den Brandschutz. Daten und Modelle sind erfunden.
 """
 )
@@ -415,8 +415,10 @@ with st.expander("📐 Mathematische Formulierung"):
     st.markdown("**Steigung.** Brandgrößen werden in fünf logarithmischen Bins je Dekade gezählt; die Steigung ist die Regressionsgerade von $\\log_{10}$ der Dichte über $\\log_{10} s$ im Fenster, Bins mit weniger als fünf Bränden entfallen. Fehler aus zehn Blöcken der Brände; zweiter Schätzer:")
     st.markdown("$$\\hat\\tau = 1 + \\frac{\\log_{10}\\big(N(s \\ge a)\\,/\\,N(s \\ge b)\\big)}{\\log_{10}(b/a)}$$")
     st.markdown("**Literatur.** Newman, Ziff: Phys. Rev. Lett. 85 (2000) 4104, arXiv cond-mat/0005264 (Schwelle 4er-Zellen 0,59274621(13), numerisch); "
-                "Drossel, Schwabl: *Self-organized critical forest-fire model*, Phys. Rev. Lett. 69 (1992); Grassberger: New J. Phys. 4 (2002) 17, arXiv cond-mat/0202022; "
-                "Pruessner, Jensen: *Broken scaling in the forest-fire model* (2002). Nur Zusammenfassungen gelesen (Stufe K), vor Veröffentlichung am Original prüfen.")
+                "Xun, Hao, Ziff, arXiv 2010.02895 (8er-Gitter als Matching-Gitter zum 4er-Gitter, Schwelle 1 minus die des 4er-Gitters); "
+                "Duminil-Copin, arXiv 1712.04651 (Satz von Kesten: kritischer Punkt der Kanten auf dem Quadratgitter ½); "
+                "Drossel, Schwabl: *Self-organized critical forest-fire model*, Phys. Rev. Lett. 69 (1992), hier nach Clar, Drossel, Schwabl, arXiv cond-mat/9610201; "
+                "Grassberger: New J. Phys. 4 (2002) 17, arXiv cond-mat/0202022; Pruessner, Jensen: *Broken scaling in the forest-fire model* (2002), arXiv cond-mat/0201306.")
 
 st.markdown("---")
 st.caption(

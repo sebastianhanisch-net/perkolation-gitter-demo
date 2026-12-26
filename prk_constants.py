@@ -37,8 +37,8 @@ LIVE_B_EINSCHWING = 150
 LIVE_B_WIEDERHOLUNGEN = 2
 LIVE_B_THETA = 200
 
-# ------------------------------------------------------------------------------------------------ Literatur (Zusammenfassung gelesen, Stufe K; vor Veröffentlichung am Original prüfen)
-P_SCHWELLE_4 = 0.592746  # Platz-Perkolation Quadratgitter, 4er, numerisch (QUELLEN.md §4)
+# ------------------------------------------------------------------------------------------------ Literatur (Newman/Ziff cond-mat/0005264; Xun/Hao/Ziff 2010.02895; Duminil-Copin 1712.04651)
+P_SCHWELLE_4 = 0.592746  # Platz-Perkolation Quadratgitter, 4er, numerisch (Newman, Ziff 2000)
 P_SCHWELLE_8 = 0.407254  # 8er; numerisch (Summe mit der 4er-Schwelle ist 1)
 P_SCHWELLE_KANTEN = 0.5  # Kanten im unendlichen Quadratgitter, exakt (Selbstdualität)
 
